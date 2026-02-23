@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<form action="procesa.php" onsubmit="return validaFormulario()" method="post">
+    <h1>Formulario Reserva</h1>
+
+    <p>
+        <label for="nombreyapellidos">Nombre y Apellidos:</label>
+        <input type="text" name="nombreyapellidos" id="nombreyapellidos" required>
+    </p>
+
+    <p>
+        <label for="diasalojamiento">Días de alojamiento:</label>
+        <input type="number" name="diasalojamiento" id="diasalojamiento" min="3" required>
+    </p>
+    <p>
+        <label for="fumador">Fumador:</label>
+        <input type="checkbox" name="fumador" id="fumador">
+    </p>
+
+    <p>
+        <label for="fechaalojamiento">Fecha alojamiento:</label>
+        <input type="date" name="fechaalojamiento" id="fechaalojamiento" required>
+    </p>
+
+    <input type="submit" value="Reservar">
+</form>
+
+<script>
+function validaFormulario() {
+
+
+    let nombreyapellidos = document.getElementById("nombreyapellidos").value.trim();
+    if (nombreyapellidos.length < 10) {
+        alert("El nombre y apellidos deben tener al menos 10 caracteres");
+        return false;
+    }
+
+    
+    let diasalojamiento = parseInt(document.getElementById("diasalojamiento").value);
+    if (diasalojamiento < 3) {
+        alert("No puedes reservar menos de 3 días");
+        return false;
+    }
+
+   
+    let fumador = document.getElementById("fumador").checked;
+    if (fumador === true) {
+        alert("No se permiten fumadores en este hotel");
+        return false;
+    }
+
+    
+    let fechaInput = document.getElementById("fechaalojamiento").value;
+    let fechaSeleccionada = new Date(fechaInput);
+    let hoy = new Date();
+    hoy.setHours(0,0,0,0);
+
+    if (fechaInput === "") {
+        alert("Debes seleccionar una fecha");
+        return false;
+    }
+
+    if (fechaSeleccionada < hoy) {
+        alert("La fecha no puede ser anterior a hoy");
+        return false;
+    }
+
+    alert("El formulario se ha enviado correctamente");
+    return true;
+}
+</script>
+
+</body>
+</html>
+
+<body>
+   
