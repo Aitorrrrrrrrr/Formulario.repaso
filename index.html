@@ -1,84 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Reserva Hotel</title>
+    <style>
+        .aviso {
+            color: red;
+            font-size: .5em;
+        }
+    </style>
 </head>
 <body>
-<form action="procesa.php" onsubmit="return validaFormulario()" method="post">
-    <h1>Formulario Reserva</h1>
+    <h1>Formulario de reserva</h1>
+    <form action="procesa.php" onsubmit="return validarFormulario()" >
+        <p>
+            <label for="nombre">Nombre y apellidos:</label>
+            <input type="text" id="nombre" name="nombre">
+            <p id="aviso-nombre-ape" class="aviso"></p>
+        </p>
 
-    <p>
-        <label for="nombreyapellidos">Nombre y Apellidos:</label>
-        <input type="text" name="nombreyapellidos" id="nombreyapellidos" required>
-    </p>
+        <p>
+            <label for="dias">Días de alojamiento</label>
+            <input type="number" id="dias" name="dias">
+            <p id="dias" class="aviso"></p>
+        </p>
 
-    <p>
-        <label for="diasalojamiento">Días de alojamiento:</label>
-        <input type="number" name="diasalojamiento" id="diasalojamiento" min="3" required>
-    </p>
-    <p>
-        <label for="fumador">Fumador:</label>
-        <input type="checkbox" name="fumador" id="fumador">
-    </p>
+        <p>
+            <label for="fuma">Fumador</label>
+            <input type="checkbox" id="fuma" name="fuma">
+            <p id="fuma" class="aviso"></p>
+        </p>
 
-    <p>
-        <label for="fechaalojamiento">Fecha alojamiento:</label>
-        <input type="date" name="fechaalojamiento" id="fechaalojamiento" required>
-    </p>
+        <p>
+            <label for="fecha">Fecha de alojamiento</label>
+            <input type="date" id="fecha" name="fecha">
+            <p id="fecha" class="aviso"></p>
+        </p>
 
-    <input type="submit" value="Reservar">
-</form>
+        <input type="submit" value="Reservar">
 
-<script>
-function validaFormulario() {
+    </form>
 
+    <script>
+        function validarFormulario(){
+            let nombre = document.getElementById("nombre").value;
+            if (nombre.length < 10){
+                document.getElementById("aviso-nombre-ape").innerHTML = "El nombre y apellidos tiene que tener al menos 10 caracteres"
+                 document.getElementById("aviso-nombre-ape").focus();
+                return false;
+            }
 
-    let nombreyapellidos = document.getElementById("nombreyapellidos").value.trim();
-    if (nombreyapellidos.length < 10) {
-        alert("El nombre y apellidos deben tener al menos 10 caracteres");
-        return false;
-    }
+            let dias = document.getElementById("dias").value;
+            if (dias <3){
+                document.getElementById("aviso-dias").innerHTML = "Los días de alojamiento no pueden ser menos de 3 dias "
+                 document.getElementById("aviso-dias").focus();
+                return false;
+            }
 
-    
-    let diasalojamiento = parseInt(document.getElementById("diasalojamiento").value);
-    if (diasalojamiento < 3) {
-        alert("No puedes reservar menos de 3 días");
-        return false;
-    }
+            let fuma = document.getElementById("fuma").checked;
+            if (fuma == true){
+                alert("No se admiten fumadores en este hotel");
+                document.getElementById("aviso-dias").innerHTML = "No se admiten fumadores en este hotel"
+                document.getElementById("aviso-dias").focus();
+                
+                return false;
+            }
 
-   
-    let fumador = document.getElementById("fumador").checked;
-    if (fumador === true) {
-        alert("No se permiten fumadores en este hotel");
-        return false;
-    }
+            let fecha = document.getElementById("fecha").value;
+            let hoy = new Date();
+            alert(hoy);
+            let fechaDate = new Date(fecha);
 
-    
-    let fechaInput = document.getElementById("fechaalojamiento").value;
-    let fechaSeleccionada = new Date(fechaInput);
-    let hoy = new Date();
-    hoy.setHours(0,0,0,0);
+            if (fechaDate < hoy) {
+                alert("La fecha de alojamiento no puede ser anterior a hoy");
+                document.getElementById("fecha").focus();
+                return false;
+            }
 
-    if (fechaInput === "") {
-        alert("Debes seleccionar una fecha");
-        return false;
-    }
-
-    if (fechaSeleccionada < hoy) {
-        alert("La fecha no puede ser anterior a hoy");
-        return false;
-    }
-
-    alert("El formulario se ha enviado correctamente");
-    return true;
-}
-</script>
-
+            alert("Formulario correcto");
+            return true;
+            
+        }
+    </script>
 </body>
 </html>
-
-<body>
-   
